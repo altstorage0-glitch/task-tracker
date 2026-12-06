@@ -1,28 +1,63 @@
-Puedes ejecutar el programa directamente con Python o mediante `task-cli.bat` en Windows.
+# Task Tracker CLI (Go)
 
-### Comandos 
+Aplicación de línea de comandos (CLI) escrita en Go usando únicamente la biblioteca estándar (`os`, `path/filepath`, `encoding/json`, `time`, `strconv`, `strings`, `errors`, `fmt`, `io`) para gestionar tareas almacenadas en `tasks.json` dentro del directorio actual.
+
+## Requisitos
+
+- Go 1.21 o superior (sin dependencias externas).
+
+## Compilación y ejecución
+
+```bash
+# Compilar el binario
+go build -o task-cli.exe .
+
+# O ejecutar directamente sin compilar manualmente
+go run . add "Comprar víveres"
+```
+
+## Comandos disponibles
 
 ```bash
 # Agregar una tarea
-python task_cli.py add "Comprar víveres"
+./task-cli.exe add "Comprar víveres"
 
 # Actualizar una tarea por ID
-python task_cli.py update 1 "Comprar víveres y cocinar la cena"
+./task-cli.exe update 1 "Comprar víveres y cocinar la cena"
 
 # Eliminar una tarea por ID
-python task_cli.py delete 1
+./task-cli.exe delete 1
 
 # Marcar una tarea como en progreso o realizada
-python task_cli.py mark-in-progress 1
-python task_cli.py mark-done 1
+./task-cli.exe mark-in-progress 1
+./task-cli.exe mark-done 1
 
 # Listar tareas
-python task_cli.py list
-python task_cli.py list done
-python task_cli.py list todo
-python task_cli.py list in-progress
+./task-cli.exe list
+./task-cli.exe list done
+./task-cli.exe list todo
+./task-cli.exe list in-progress
 
 # Mostrar ayuda
-python task_cli.py help
+./task-cli.exe help
 ```
 
+## Estructura de `tasks.json`
+
+```json
+[
+  {
+    "id": 1,
+    "description": "Comprar víveres",
+    "status": "todo",
+    "createdAt": "2026-12-05T21:20:00-04:00",
+    "updatedAt": "2026-12-05T21:20:00-04:00"
+  }
+]
+```
+
+## Ejecutar pruebas
+
+```bash
+go test -v ./...
+```
